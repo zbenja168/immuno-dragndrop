@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ImmunoStudy &ndash; Drag &amp; Drop Games</title>
+<style>
+  :root{--bg:#0a0805;--surface:#14110b;--surface2:#1d1812;--text:#f1f5f9;--muted:#94a3b8;--border:rgba(255,255,255,0.07);}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;}
+
+  header{background:linear-gradient(160deg,#1a1305 0%,#2a1f08 50%,#0a0805 100%);border-bottom:1px solid var(--border);padding:44px 24px 36px;text-align:center;position:relative;overflow:hidden;}
+  header::after{content:'\1F6E1';position:absolute;font-size:360px;opacity:.025;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+  header h1{font-size:2.4rem;font-weight:800;letter-spacing:-0.5px;background:linear-gradient(135deg,#f8fafc 30%,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;position:relative;}
+  header p{color:var(--muted);font-size:.9rem;position:relative;}
+  .pills{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap;position:relative;}
+  .pill{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:.78rem;color:var(--muted);}
+  .pill b{color:#8b5cf6;}
+
+  .search-wrap{max-width:460px;margin:22px auto 0;position:relative;}
+  .search-wrap input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:10px 44px 10px 18px;color:var(--text);font-size:.85rem;outline:none;transition:.2s;}
+  .search-wrap input:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139, 92, 246, .18);}
+  .search-wrap input::placeholder{color:var(--muted);}
+  .search-ico{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.85rem;pointer-events:none;}
+
+  main{max-width:1380px;margin:0 auto;padding:32px 16px 56px;}
+  .no-results{text-align:center;color:var(--muted);padding:60px 20px;font-size:.9rem;display:none;}
+
+  .section{margin-bottom:32px;}
+  .section-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+  .section-icon{font-size:1.2rem;line-height:1;}
+  .section-title{font-size:.95rem;font-weight:700;color:var(--text);}
+  .section-badge{margin-left:auto;background:var(--surface2);border-radius:10px;padding:2px 8px;font-size:.68rem;color:var(--muted);}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:7px;}
+  a.card{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:11px 12px;text-decoration:none;color:var(--text);display:flex;align-items:flex-start;gap:9px;transition:.15s;}
+  a.card:hover{border-color:var(--c,#8b5cf6);background:var(--surface2);transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.5);}
+  .num{flex-shrink:0;background:var(--c,#8b5cf6);color:#fff;border-radius:5px;padding:2px 5px;font-size:.6rem;font-weight:800;margin-top:1px;opacity:.9;letter-spacing:.3px;}
+  .ctitle{font-size:.75rem;line-height:1.45;color:var(--text);}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ImmunoStudy</h1>
+  <p>Drag &amp; Drop Study Games &nbsp;&middot;&nbsp; Immunology</p>
+  <div class="pills">
+    <span class="pill"><b>92</b> games</span>
+    <span class="pill"><b>23</b> source bricks</span>
+    <span class="pill"><b>23</b> sections</span>
+  </div>
+  <div class="search-wrap">
+    <input type="text" id="search" placeholder="Search by topic or number\u2026" autocomplete="off">
+    <span class="search-ico">&#x2315;</span>
+  </div>
+</header>
+
+<main>
+<div class="no-results" id="noResults">No games match your search.</div>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">🫘</span>
+    <span class="section-title">Introduction to the Immune System</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_01_innate_immune_cells.html" style="--c:#f59e0b"><span class="num">01</span><span class="ctitle">Innate Immune Cells</span></a>
+    <a class="card" href="immuno_02_barriers_and_antimicrobials.html" style="--c:#f59e0b"><span class="num">02</span><span class="ctitle">Physical Barriers and Antimicrobials</span></a>
+    <a class="card" href="immuno_03_immune_receptors_and_molecules.html" style="--c:#f59e0b"><span class="num">03</span><span class="ctitle">Immune Receptors and Soluble Molecules</span></a>
+    <a class="card" href="immuno_04_mhc_and_effector_cells.html" style="--c:#f59e0b"><span class="num">04</span><span class="ctitle">MHC Restriction and Effector Cells</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">💧</span>
+    <span class="section-title">Innate Receptors and Cytokines</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_05_cytokine_source_function.html" style="--c:#10b981"><span class="num">05</span><span class="ctitle">Cytokines: Source, Function, and Clinical Link</span></a>
+    <a class="card" href="immuno_06_innate_cells_molecules.html" style="--c:#10b981"><span class="num">06</span><span class="ctitle">Cells and Molecules of the Innate Response</span></a>
+    <a class="card" href="immuno_07_nk_cell_killing.html" style="--c:#10b981"><span class="num">07</span><span class="ctitle">NK-Cell Killing and Activation</span></a>
+    <a class="card" href="immuno_08_sirs_sepsis_spectrum.html" style="--c:#10b981"><span class="num">08</span><span class="ctitle">From Inflammation to Sepsis</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">🧬</span>
+    <span class="section-title">Phagocyte Function</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_09_identifying_phagocytes.html" style="--c:#8b5cf6"><span class="num">09</span><span class="ctitle">Identifying the Phagocytes</span></a>
+    <a class="card" href="immuno_10_killing_mechanisms.html" style="--c:#8b5cf6"><span class="num">10</span><span class="ctitle">Phagocyte Killing Mechanisms</span></a>
+    <a class="card" href="immuno_11_cytokines_and_mediators.html" style="--c:#8b5cf6"><span class="num">11</span><span class="ctitle">Cytokines and Inflammatory Mediators</span></a>
+    <a class="card" href="immuno_12_tissue_resident_macrophages.html" style="--c:#8b5cf6"><span class="num">12</span><span class="ctitle">Tissue-Resident Macrophages</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">⚗️</span>
+    <span class="section-title">Complement System</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_13_activation_pathways.html" style="--c:#06b6d4"><span class="num">13</span><span class="ctitle">The Complement Activation Pathways</span></a>
+    <a class="card" href="immuno_14_complement_functions.html" style="--c:#06b6d4"><span class="num">14</span><span class="ctitle">Functions of the Complement System</span></a>
+    <a class="card" href="immuno_15_deficiencies_disorders.html" style="--c:#06b6d4"><span class="num">15</span><span class="ctitle">Complement Deficiencies and Regulatory Disorders</span></a>
+    <a class="card" href="immuno_16_fragments_roles.html" style="--c:#06b6d4"><span class="num">16</span><span class="ctitle">Complement Fragments and Their Roles</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">🔬</span>
+    <span class="section-title">Inborn Errors of Innate Immunity</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_17_leukocyte_recruitment_molecules.html" style="--c:#ec4899"><span class="num">17</span><span class="ctitle">Molecules of Leukocyte Recruitment</span></a>
+    <a class="card" href="immuno_18_chediak_higashi_features.html" style="--c:#ec4899"><span class="num">18</span><span class="ctitle">Chediak-Higashi Syndrome: System by System</span></a>
+    <a class="card" href="immuno_19_respiratory_burst_cgd.html" style="--c:#ec4899"><span class="num">19</span><span class="ctitle">The Respiratory Burst and CGD</span></a>
+    <a class="card" href="immuno_20_lad1_clinical_clues.html" style="--c:#ec4899"><span class="num">20</span><span class="ctitle">Leukocyte Adhesion Deficiency Type 1</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">🧪</span>
+    <span class="section-title">Major Histocompatibility Complex</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_21_mhc_structure.html" style="--c:#84cc16"><span class="num">21</span><span class="ctitle">Building the MHC Molecules</span></a>
+    <a class="card" href="immuno_22_peptide_loading.html" style="--c:#84cc16"><span class="num">22</span><span class="ctitle">Peptide-Loading Machinery</span></a>
+    <a class="card" href="immuno_23_mhc_cells.html" style="--c:#84cc16"><span class="num">23</span><span class="ctitle">Cells in MHC-Restricted Immunity</span></a>
+    <a class="card" href="immuno_24_mhc_genetics.html" style="--c:#84cc16"><span class="num">24</span><span class="ctitle">MHC Genetics and Inheritance</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">💊</span>
+    <span class="section-title">Antigen Receptor Generation and Structure</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_25_antibody_isotypes.html" style="--c:#f97316"><span class="num">25</span><span class="ctitle">The Five Antibody Isotypes</span></a>
+    <a class="card" href="immuno_26_antibody_structure.html" style="--c:#f97316"><span class="num">26</span><span class="ctitle">Parts of an Antibody Molecule</span></a>
+    <a class="card" href="immuno_27_generation_molecules.html" style="--c:#f97316"><span class="num">27</span><span class="ctitle">Molecules of Antigen Receptor Generation</span></a>
+    <a class="card" href="immuno_28_b_cell_activation.html" style="--c:#f97316"><span class="num">28</span><span class="ctitle">B Cell Activation and Maturation</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">🩺</span>
+    <span class="section-title">B Cell Development and Activation</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_29_b_cell_maturation_stages.html" style="--c:#3b82f6"><span class="num">29</span><span class="ctitle">Stages of B Cell Maturation</span></a>
+    <a class="card" href="immuno_30_secondary_lymphoid_architecture.html" style="--c:#3b82f6"><span class="num">30</span><span class="ctitle">Architecture of the Secondary Lymphoid Organs</span></a>
+    <a class="card" href="immuno_31_b_cell_activation_pathways.html" style="--c:#3b82f6"><span class="num">31</span><span class="ctitle">Pathways of B Cell Activation</span></a>
+    <a class="card" href="immuno_32_germinal_center_reaction.html" style="--c:#3b82f6"><span class="num">32</span><span class="ctitle">Inside the Germinal Center</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">🫘</span>
+    <span class="section-title">T Cell Development, Activation, and Differentiation</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_33_thymocyte_maturation.html" style="--c:#f59e0b"><span class="num">33</span><span class="ctitle">Thymocyte Maturation Stages</span></a>
+    <a class="card" href="immuno_34_synapse_molecules.html" style="--c:#f59e0b"><span class="num">34</span><span class="ctitle">Molecules of the Immunological Synapse</span></a>
+    <a class="card" href="immuno_35_helper_subsets.html" style="--c:#f59e0b"><span class="num">35</span><span class="ctitle">CD4+ Helper T Cell Subsets</span></a>
+    <a class="card" href="immuno_36_key_molecules_clinical.html" style="--c:#f59e0b"><span class="num">36</span><span class="ctitle">Key Molecules and Their Clinical Links</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">💧</span>
+    <span class="section-title">Cell-Mediated Immunity</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_37_cmi_effector_cells.html" style="--c:#10b981"><span class="num">37</span><span class="ctitle">Effector Cells of Cell-Mediated Immunity</span></a>
+    <a class="card" href="immuno_38_cmi_cytokines.html" style="--c:#10b981"><span class="num">38</span><span class="ctitle">Cytokines That Direct Cell-Mediated Immunity</span></a>
+    <a class="card" href="immuno_39_cytotoxic_killing_pathways.html" style="--c:#10b981"><span class="num">39</span><span class="ctitle">Cytotoxic Killing and ADCC Pathways</span></a>
+    <a class="card" href="immuno_40_cmi_clinical_correlations.html" style="--c:#10b981"><span class="num">40</span><span class="ctitle">Clinical Correlations in Cell-Mediated Immunity</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">🧬</span>
+    <span class="section-title">Immunologic Tolerance</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_41_checkpoint_costim_molecules.html" style="--c:#8b5cf6"><span class="num">41</span><span class="ctitle">Costimulatory &amp; Checkpoint Molecules</span></a>
+    <a class="card" href="immuno_42_treg_suppression_mechanisms.html" style="--c:#8b5cf6"><span class="num">42</span><span class="ctitle">How Regulatory T Cells Suppress</span></a>
+    <a class="card" href="immuno_43_gut_oral_tolerance_players.html" style="--c:#8b5cf6"><span class="num">43</span><span class="ctitle">The Gut Immune System &amp; Oral Tolerance</span></a>
+    <a class="card" href="immuno_44_broken_tolerance_clinical.html" style="--c:#8b5cf6"><span class="num">44</span><span class="ctitle">When Tolerance Breaks Down</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">⚗️</span>
+    <span class="section-title">Hypersensitivity Reactions</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_45_four_types_overview.html" style="--c:#06b6d4"><span class="num">45</span><span class="ctitle">The Four Types of Hypersensitivity</span></a>
+    <a class="card" href="immuno_46_type1_mediators.html" style="--c:#06b6d4"><span class="num">46</span><span class="ctitle">Mediators of Type 1 Reactions</span></a>
+    <a class="card" href="immuno_47_type2_disorders.html" style="--c:#06b6d4"><span class="num">47</span><span class="ctitle">Type 2 Antibody-Mediated Disorders</span></a>
+    <a class="card" href="immuno_48_type3_immune_complex.html" style="--c:#06b6d4"><span class="num">48</span><span class="ctitle">Type 3 Immune-Complex Diseases</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">🔬</span>
+    <span class="section-title">Allergic Diseases and Anaphylaxis</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_49_allergy_atopy_anaphylaxis.html" style="--c:#ec4899"><span class="num">49</span><span class="ctitle">Allergy vs Atopy vs Anaphylaxis</span></a>
+    <a class="card" href="immuno_50_mast_cell_mediators.html" style="--c:#ec4899"><span class="num">50</span><span class="ctitle">Mediators of the Allergic Response</span></a>
+    <a class="card" href="immuno_51_allergy_medications.html" style="--c:#ec4899"><span class="num">51</span><span class="ctitle">Medications for Allergic Disease</span></a>
+    <a class="card" href="immuno_52_allergy_diagnostic_tests.html" style="--c:#ec4899"><span class="num">52</span><span class="ctitle">Diagnostic Testing for Allergy</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">🧪</span>
+    <span class="section-title">Inborn Errors of Adaptive Immunity (1 of 2)</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_53_iei_genes_inheritance.html" style="--c:#84cc16"><span class="num">53</span><span class="ctitle">The Five IEIs: Genes &amp; Inheritance</span></a>
+    <a class="card" href="immuno_54_iei_clinical_presentation.html" style="--c:#84cc16"><span class="num">54</span><span class="ctitle">IEIs: Presentation &amp; Signature Findings</span></a>
+    <a class="card" href="immuno_55_scid_subtypes.html" style="--c:#84cc16"><span class="num">55</span><span class="ctitle">SCID &amp; Combined Immunodeficiency Subtypes</span></a>
+    <a class="card" href="immuno_56_iei_diagnostic_workup.html" style="--c:#84cc16"><span class="num">56</span><span class="ctitle">Diagnostic Workup of IEIs</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">💊</span>
+    <span class="section-title">Inborn Errors of Adaptive Immunity (2 of 2)</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_57_molecular_defects.html" style="--c:#f97316"><span class="num">57</span><span class="ctitle">Molecular Defect of Each IEI</span></a>
+    <a class="card" href="immuno_58_diagnosing_antibody_disorders.html" style="--c:#f97316"><span class="num">58</span><span class="ctitle">Diagnosing the Antibody Disorders</span></a>
+    <a class="card" href="immuno_59_clinical_presentations.html" style="--c:#f97316"><span class="num">59</span><span class="ctitle">Clinical Presentations</span></a>
+    <a class="card" href="immuno_60_treatment_and_complications.html" style="--c:#f97316"><span class="num">60</span><span class="ctitle">Treatment and Complications</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">🩺</span>
+    <span class="section-title">Diagnosis and Treatment of Immunodeficiency Disorders</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_61_inborn_errors_categories.html" style="--c:#3b82f6"><span class="num">61</span><span class="ctitle">Categories of Inborn Errors of Immunity</span></a>
+    <a class="card" href="immuno_62_hiv_associated_infections.html" style="--c:#3b82f6"><span class="num">62</span><span class="ctitle">HIV-Associated Opportunistic Infections</span></a>
+    <a class="card" href="immuno_63_treatment_by_type.html" style="--c:#3b82f6"><span class="num">63</span><span class="ctitle">Treating Immunodeficiency by Type</span></a>
+    <a class="card" href="immuno_64_warning_signs.html" style="--c:#3b82f6"><span class="num">64</span><span class="ctitle">Warning Signs of Immunodeficiency</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">🫘</span>
+    <span class="section-title">Diagnostic Laboratory Immunology</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_65_antibody_based_tests.html" style="--c:#f59e0b"><span class="num">65</span><span class="ctitle">Antibody-Based Tests</span></a>
+    <a class="card" href="immuno_66_cd_markers_flow.html" style="--c:#f59e0b"><span class="num">66</span><span class="ctitle">CD Markers in Flow Cytometry</span></a>
+    <a class="card" href="immuno_67_functional_cell_assays.html" style="--c:#f59e0b"><span class="num">67</span><span class="ctitle">Cell-Based Functional Assays</span></a>
+    <a class="card" href="immuno_68_nucleic_acid_tests.html" style="--c:#f59e0b"><span class="num">68</span><span class="ctitle">Nucleic Acid-Based Tests</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">💧</span>
+    <span class="section-title">Immunosuppressants</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_69_immunosuppressant_classes.html" style="--c:#10b981"><span class="num">69</span><span class="ctitle">Classes of Immunosuppressants</span></a>
+    <a class="card" href="immuno_70_cytostatic_agents.html" style="--c:#10b981"><span class="num">70</span><span class="ctitle">Cytostatic Agents</span></a>
+    <a class="card" href="immuno_71_immunosuppressant_adverse_effects.html" style="--c:#10b981"><span class="num">71</span><span class="ctitle">Adverse Effects and Clinical Pearls</span></a>
+    <a class="card" href="immuno_72_who_needs_immunosuppression.html" style="--c:#10b981"><span class="num">72</span><span class="ctitle">Who Benefits from Immunosuppression</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">🧬</span>
+    <span class="section-title">Biologic Agents</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_73_mab_naming_conventions.html" style="--c:#8b5cf6"><span class="num">73</span><span class="ctitle">Monoclonal Antibody Naming Conventions</span></a>
+    <a class="card" href="immuno_74_mab_targets_and_indications.html" style="--c:#8b5cf6"><span class="num">74</span><span class="ctitle">Monoclonal Antibodies: Targets and Uses</span></a>
+    <a class="card" href="immuno_75_targeted_biologic_mechanisms.html" style="--c:#8b5cf6"><span class="num">75</span><span class="ctitle">Mechanisms of Targeted Biologics</span></a>
+    <a class="card" href="immuno_76_side_effects_and_mitigation.html" style="--c:#8b5cf6"><span class="num">76</span><span class="ctitle">Adverse Effects and Their Mitigation</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">⚗️</span>
+    <span class="section-title">Vaccines</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_77_passive_immunity_sources.html" style="--c:#06b6d4"><span class="num">77</span><span class="ctitle">Sources of Passive Immunity</span></a>
+    <a class="card" href="immuno_78_vaccine_types.html" style="--c:#06b6d4"><span class="num">78</span><span class="ctitle">Major Types of Vaccines</span></a>
+    <a class="card" href="immuno_79_subunit_subtypes.html" style="--c:#06b6d4"><span class="num">79</span><span class="ctitle">Subunit Vaccine Subtypes</span></a>
+    <a class="card" href="immuno_80_vaccine_contraindications.html" style="--c:#06b6d4"><span class="num">80</span><span class="ctitle">When Are Vaccines Contraindicated?</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">🔬</span>
+    <span class="section-title">Introduction to Autoinflammatory and Autoimmune Diseases</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_81_autoinflammatory_mediators.html" style="--c:#ec4899"><span class="num">81</span><span class="ctitle">Autoinflammatory Disease: Key Mediators</span></a>
+    <a class="card" href="immuno_82_tolerance_mechanisms.html" style="--c:#ec4899"><span class="num">82</span><span class="ctitle">Mechanisms of Immune Tolerance</span></a>
+    <a class="card" href="immuno_83_breaking_tolerance_mechanisms.html" style="--c:#ec4899"><span class="num">83</span><span class="ctitle">How Infections Break Tolerance</span></a>
+    <a class="card" href="immuno_84_hla_disease_associations.html" style="--c:#ec4899"><span class="num">84</span><span class="ctitle">HLA Subtypes and Associated Diseases</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">🧪</span>
+    <span class="section-title">Tumors and Transplants</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_85_tumor_antigen_types.html" style="--c:#84cc16"><span class="num">85</span><span class="ctitle">Types of Tumor Antigens</span></a>
+    <a class="card" href="immuno_86_tumor_evasion_strategies.html" style="--c:#84cc16"><span class="num">86</span><span class="ctitle">Tumor Immune Evasion Strategies</span></a>
+    <a class="card" href="immuno_87_graft_types.html" style="--c:#84cc16"><span class="num">87</span><span class="ctitle">Graft Types by Donor and Recipient</span></a>
+    <a class="card" href="immuno_88_transplant_rejection_timing.html" style="--c:#84cc16"><span class="num">88</span><span class="ctitle">Rejection and GVHD by Timing</span></a>
+  </div>
+</section>
+
+<section class="section" data-section>
+  <div class="section-head">
+    <span class="section-icon">💊</span>
+    <span class="section-title">Effect of Age on the Immune System</span>
+    <span class="section-badge">4 games</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="immuno_89_prenatal_hematopoiesis.html" style="--c:#f97316"><span class="num">89</span><span class="ctitle">Prenatal Hematopoiesis Timeline</span></a>
+    <a class="card" href="immuno_90_tissue_resident_cells.html" style="--c:#f97316"><span class="num">90</span><span class="ctitle">Tissue-Resident Immune Cells</span></a>
+    <a class="card" href="immuno_91_breastmilk_factors.html" style="--c:#f97316"><span class="num">91</span><span class="ctitle">Protective Factors in Breastmilk</span></a>
+    <a class="card" href="immuno_92_immunity_across_lifespan.html" style="--c:#f97316"><span class="num">92</span><span class="ctitle">Immune Status Across the Lifespan</span></a>
+  </div>
+</section>
+
+</main>
+
+<script>
+document.getElementById('search').addEventListener('input', function() {
+  const q = this.value.toLowerCase().trim();
+  let anyVisible = false;
+  document.querySelectorAll('.section').forEach(sec => {
+    let secVisible = false;
+    sec.querySelectorAll('.card').forEach(c => {
+      const match = c.textContent.toLowerCase().includes(q);
+      c.style.display = match ? '' : 'none';
+      if (match) secVisible = true;
+    });
+    sec.style.display = secVisible ? '' : 'none';
+    if (secVisible) anyVisible = true;
+  });
+  document.getElementById('noResults').style.display = anyVisible ? 'none' : 'block';
+});
+</script>
+</body>
+</html>
