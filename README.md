@@ -1,7 +1,11 @@
-# ImmunoStudy — Drag & Drop Games
+# Immuno QBank
 
-92 self-contained drag-and-drop study games covering 23 immunology bricks
-(Introduction through Effect of Age on the Immune System). Pure static HTML —
-no build step. Open `immuno_index.html` (or the root `index.html`) to browse.
+276 NBME-style single-best-answer immunology questions across 23 topics,
+grounded in the Brick Exchange immunology curriculum. React + TypeScript + Vite
++ Tailwind. Deploys to GitHub Pages via the included Actions workflow.
 
-Generated from `immuno_data/brick_NN.py` via `python _gen_immuno.py`.
+```bash
+npm install
+npm run dev     # local
+npm run build   # production build -> dist/
+```
