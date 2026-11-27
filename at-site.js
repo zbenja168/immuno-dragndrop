@@ -16,11 +16,6 @@ window.AT_SITE = {
    "label": "Games",
    "url": "https://zbenja168.github.io/immuno-dragndrop/",
    "current": true
-  },
-  {
-   "label": "Picture QBank",
-   "url": "https://zbenja168.github.io/immuno-picqbank/",
-   "current": false
   }
  ],
  "home": "immuno_index.html"
