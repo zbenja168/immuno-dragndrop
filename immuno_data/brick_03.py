@@ -4,6 +4,7 @@ BRICK = {
     "games": [
         {
             "slug": "identifying_phagocytes",
+            "images": {"Neutrophil": "pic_img/impic-099.jpg"},
             "title": "Identifying the Phagocytes",
             "subtitle": "Match each phagocyte to its location, appearance, and signature job",
             "categories": ["Location", "Nucleus / Shape", "Signature Function"],

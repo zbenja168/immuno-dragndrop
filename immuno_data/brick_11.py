@@ -65,6 +65,7 @@ BRICK = {
         },
         {
             "slug": "gut_oral_tolerance_players",
+            "images": {"Goblet cell": "pic_img/papic-195.jpg"},
             "title": "The Gut Immune System & Oral Tolerance",
             "subtitle": "Match each intestinal cell to its product, action, and role in tolerance",
             "categories": ["Main product or cargo", "Action", "Contribution to tolerance"],

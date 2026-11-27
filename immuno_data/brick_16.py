@@ -37,6 +37,7 @@ BRICK = {
         },
         {
             "slug": "hiv_associated_infections",
+            "images": {"Candida albicans": "pic_img/gipic-071.jpg", "Cryptococcus neoformans": "pic_img/mipic-080.jpg"},
             "title": "HIV-Associated Opportunistic Infections",
             "subtitle": "Match each pathogen seen in advanced HIV to its presentation and clue",
             "categories": ["Disease Presentation", "Distinguishing Clue"],

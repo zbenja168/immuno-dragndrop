@@ -42,6 +42,7 @@ BRICK = {
         },
         {
             "slug": "innate_cells_molecules",
+            "images": {"Neutrophil": "pic_img/impic-099.jpg"},
             "title": "Cells and Molecules of the Innate Response",
             "subtitle": "Match each innate player to its role, key product, and distinctive fact",
             "categories": ["Role", "Key product", "Distinctive fact"],

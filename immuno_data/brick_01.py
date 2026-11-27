@@ -4,6 +4,7 @@ BRICK = {
     "games": [
         {
             "slug": "innate_immune_cells",
+            "images": {"Neutrophil": "pic_img/impic-099.jpg"},
             "title": "Innate Immune Cells",
             "subtitle": "Match each innate immune cell to its class, function, and key feature",
             "categories": ["Cell Class", "Signature Function", "Key Feature"],
