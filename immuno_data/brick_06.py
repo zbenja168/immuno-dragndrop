@@ -70,6 +70,7 @@ BRICK = {
         },
         {
             "slug": "mhc_cells",
+            "images": {"Erythrocyte": "pic_img/fig-immuno-03-04-b.jpg", "Dendritic cell": "pic_img/fig-immuno-03-07.jpg", "Natural killer cell": "pic_img/fig-immuno-01-04-e.jpg"},
             "title": "Cells in MHC-Restricted Immunity",
             "subtitle": "Match each cell to its MHC link, main action, and key detail",
             "categories": ["MHC / co-receptor link", "Main action", "Key detail"],

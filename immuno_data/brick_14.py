@@ -4,6 +4,7 @@ BRICK = {
     "games": [
         {
             "slug": "iei_genes_inheritance",
+            "images": {"DiGeorge Syndrome": "pic_img/fig-immuno-14-04.jpg"},
             "title": "The Five IEIs: Genes & Inheritance",
             "subtitle": "Match each inborn error of immunity to its defective gene, inheritance, and affected lymphocytes",
             "categories": ["Defective Gene / Protein", "Inheritance Pattern", "Lymphocytes Primarily Affected"],
@@ -37,6 +38,7 @@ BRICK = {
         },
         {
             "slug": "iei_clinical_presentation",
+            "images": {"DiGeorge Syndrome": "pic_img/fig-immuno-14-04.jpg"},
             "title": "IEIs: Presentation & Signature Findings",
             "subtitle": "Match each disorder to how it presents, its hallmark clue, and typical age of onset",
             "categories": ["Classic Presentation", "Signature Finding", "Typical Onset"],

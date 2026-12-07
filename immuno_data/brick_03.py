@@ -4,7 +4,7 @@ BRICK = {
     "games": [
         {
             "slug": "identifying_phagocytes",
-            "images": {"Neutrophil": "pic_img/impic-099.jpg"},
+            "images": {"Neutrophil": "pic_img/impic-099.jpg", "Monocyte": "pic_img/fig-immuno-03-04.jpg", "Macrophage": "pic_img/fig-immuno-01-04.jpg", "Dendritic cell": "pic_img/fig-immuno-03-07.jpg"},
             "title": "Identifying the Phagocytes",
             "subtitle": "Match each phagocyte to its location, appearance, and signature job",
             "categories": ["Location", "Nucleus / Shape", "Signature Function"],
@@ -99,6 +99,7 @@ BRICK = {
         },
         {
             "slug": "tissue_resident_macrophages",
+            "images": {"Alveolar macrophage": "pic_img/fig-immuno-03-05.jpg"},
             "title": "Tissue-Resident Macrophages",
             "subtitle": "Match each resident macrophage to where it lives and what it does",
             "categories": ["Resides In", "Primary Local Job", "Distinctive Note"],

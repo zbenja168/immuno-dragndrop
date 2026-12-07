@@ -4,7 +4,7 @@ BRICK = {
     "games": [
         {
             "slug": "innate_immune_cells",
-            "images": {"Neutrophil": "pic_img/impic-099.jpg"},
+            "images": {"Neutrophil": "pic_img/impic-099.jpg", "Macrophage": "pic_img/fig-immuno-01-04.jpg", "Eosinophil": "pic_img/fig-immuno-01-04-b.jpg", "Basophil": "pic_img/fig-immuno-01-04-c.jpg", "Mast cell": "pic_img/fig-immuno-01-04-d.jpg", "Natural killer cell": "pic_img/fig-immuno-01-04-e.jpg"},
             "title": "Innate Immune Cells",
             "subtitle": "Match each innate immune cell to its class, function, and key feature",
             "categories": ["Cell Class", "Signature Function", "Key Feature"],
@@ -43,6 +43,7 @@ BRICK = {
         },
         {
             "slug": "barriers_and_antimicrobials",
+            "images": {"Cilia": "pic_img/fig-immuno-01-03.jpg"},
             "title": "Physical Barriers and Antimicrobials",
             "subtitle": "Sort each first-line defense by its type, mechanism, and detail",
             "categories": ["Type", "Mechanism", "Detail"],
@@ -114,6 +115,7 @@ BRICK = {
         },
         {
             "slug": "mhc_and_effector_cells",
+            "images": {"Macrophage (APC)": "pic_img/fig-immuno-01-04.jpg", "Natural killer cell": "pic_img/fig-immuno-01-04-e.jpg"},
             "title": "MHC Restriction and Effector Cells",
             "subtitle": "Match each cell to its MHC use, activating signal, and effector action",
             "categories": ["MHC Restriction", "Activating Signal", "Effector Action"],

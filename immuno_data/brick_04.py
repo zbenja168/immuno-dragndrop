@@ -70,6 +70,7 @@ BRICK = {
         },
         {
             "slug": "deficiencies_disorders",
+            "images": {"Hereditary Angioedema": "pic_img/fig-immuno-04-07.jpg"},
             "title": "Complement Deficiencies and Regulatory Disorders",
             "subtitle": "Match each disorder to its defective protein, presentation, and workup",
             "categories": ["Deficient Protein", "Clinical Presentation", "Diagnosis or Treatment"],

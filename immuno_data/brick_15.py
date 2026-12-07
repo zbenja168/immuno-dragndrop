@@ -65,6 +65,7 @@ BRICK = {
         },
         {
             "slug": "clinical_presentations",
+            "images": {"Hyper-IgE Syndrome": "pic_img/fig-immuno-15-04.jpg"},
             "title": "Clinical Presentations",
             "subtitle": "Match each IEI to its hallmark, infections, and distinctive feature",
             "categories": ["Hallmark / Triad", "Characteristic Infections", "Distinctive Feature"],

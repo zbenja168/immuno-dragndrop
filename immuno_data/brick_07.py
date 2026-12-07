@@ -4,6 +4,7 @@ BRICK = {
     "games": [
         {
             "slug": "antibody_isotypes",
+            "images": {"IgM": "pic_img/fig-immuno-07-07.jpg"},
             "title": "The Five Antibody Isotypes",
             "subtitle": "Match each immunoglobulin class to its form, role, and signature fact",
             "categories": ["Structural Form", "Primary Role", "Signature Fact"],

@@ -42,6 +42,7 @@ BRICK = {
         },
         {
             "slug": "chediak_higashi_features",
+            "images": {"Skin, hair, and eyes": "pic_img/fig-immuno-05-05.jpg", "Peripheral blood smear": "pic_img/fig-immuno-05-06.jpg"},
             "title": "Chediak-Higashi Syndrome: System by System",
             "subtitle": "Match each affected system to its manifestation, cause, and key association",
             "categories": ["Manifestation", "Underlying Cause", "Key Association"],
@@ -108,6 +109,7 @@ BRICK = {
         },
         {
             "slug": "lad1_clinical_clues",
+            "images": {"Omphalitis with delayed cord separation": "pic_img/fig-immuno-05-03.jpg"},
             "title": "Leukocyte Adhesion Deficiency Type 1",
             "subtitle": "Match each clinical or lab clue of LAD-I to the reason it occurs",
             "categories": ["What Is Seen", "Reason It Occurs"],

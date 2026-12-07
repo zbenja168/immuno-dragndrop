@@ -16,6 +16,11 @@ window.AT_SITE = {
    "label": "Games",
    "url": "https://zbenja168.github.io/immuno-dragndrop/",
    "current": true
+  },
+  {
+   "label": "Brick Buzz",
+   "url": "https://zbenja168.github.io/BuzzCards/?c=immuno",
+   "current": false
   }
  ],
  "home": "immuno_index.html"

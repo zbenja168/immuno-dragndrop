@@ -4,6 +4,7 @@ BRICK = {
     "games": [
         {
             "slug": "hypersensitivity_across_bricks",
+            "images": {"Poison Ivy Contact Dermatitis (Brick 12)": "pic_img/fig-immuno-12-08.jpg"},
             "title": "Hypersensitivity Reactions Across Bricks",
             "subtitle": "Match each disease to its hypersensitivity type, immune mechanism, and classic clinical clue.",
             "categories": ["Hypersensitivity Type", "Immune Mechanism", "Classic Clinical Clue"],
@@ -47,6 +48,7 @@ BRICK = {
         },
         {
             "slug": "immunodeficiency_by_component",
+            "images": {"DiGeorge Syndrome (Brick 15)": "pic_img/fig-immuno-14-04.jpg", "Leukocyte Adhesion Deficiency Type 1 (Brick 5)": "pic_img/fig-immuno-05-03.jpg"},
             "title": "Immunodeficiencies by Defective Component",
             "subtitle": "Match each primary immunodeficiency to the immune component it disables, its molecular defect, and its characteristic infections or test.",
             "categories": ["Defective Component", "Molecular or Genetic Defect", "Characteristic Infections or Test"],

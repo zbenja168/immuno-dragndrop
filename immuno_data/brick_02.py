@@ -42,7 +42,7 @@ BRICK = {
         },
         {
             "slug": "innate_cells_molecules",
-            "images": {"Neutrophil": "pic_img/impic-099.jpg"},
+            "images": {"Neutrophil": "pic_img/impic-099.jpg", "Mast cell": "pic_img/fig-immuno-01-04-d.jpg", "Macrophage": "pic_img/fig-immuno-01-04.jpg", "Dendritic cell": "pic_img/fig-immuno-03-07.jpg", "NK cell": "pic_img/fig-immuno-01-04-e.jpg"},
             "title": "Cells and Molecules of the Innate Response",
             "subtitle": "Match each innate player to its role, key product, and distinctive fact",
             "categories": ["Role", "Key product", "Distinctive fact"],

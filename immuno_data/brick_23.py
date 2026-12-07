@@ -32,6 +32,7 @@ BRICK = {
         },
         {
             "slug": "tissue_resident_cells",
+            "images": {"Alveolar macrophages": "pic_img/fig-immuno-03-05.jpg"},
             "title": "Tissue-Resident Immune Cells",
             "subtitle": "Match each long-lived resident cell to its tissue and origin",
             "categories": ["Tissue Location", "Cell Type", "Origin or Key Feature"],

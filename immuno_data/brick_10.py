@@ -4,6 +4,7 @@ BRICK = {
     "games": [
         {
             "slug": "cmi_effector_cells",
+            "images": {"Natural Killer (NK) Cell": "pic_img/fig-immuno-01-04-e.jpg"},
             "title": "Effector Cells of Cell-Mediated Immunity",
             "subtitle": "Match each effector cell to its target, key molecule, and signature action",
             "categories": ["Primary Target", "Key Effector Molecule", "Signature Action"],
